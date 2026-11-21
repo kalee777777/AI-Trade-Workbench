@@ -66,6 +66,31 @@ npm run dev        # 打开 http://localhost:5173（API 服务自动同起在 51
 
 **P2 · 线程与附件**：客户的回复邮件（Re:）自动挂到原询盘下（🔁 回复 ×N，不爆池，三级匹配 Message-ID 链 → 同发件人同主题兜底）；邮件附件（RFQ/规格书 PDF）自动归档到 `data/attachments/<询盘>/`，询盘卡上 📎 一键下载（带附件的邮件评分 +1，登录态下载 + 路径穿越双防护）。
 
+## 🤖 接入你的 AI 助手（MCP）
+
+工作台内置 **MCP Server**（stdio）——你的 AI 助手（Claude Desktop / CodeX / Cursor / ZCode 等任何 MCP 客户端）加一段配置，就能直接读写你的工作台：
+
+- **只读 9 个**：客户台账/详情、询盘池/详情、今日待办、跟进节奏到期客户、12 条提示词（变量已填充）、本周经营数据
+- **确认写 3 个**：询盘 A–D 分级（**必填一句理由**，判断留痕）、回写跟进记录（自动按 A+7/B+14/C+30/D+45 排下一轮）、新增待办——写操作前 AI 会先向你复述并确认
+
+配置示例（以 Claude Desktop 为例，`claude_desktop_config.json`；其他客户端同构）：
+
+```json
+{
+  "mcpServers": {
+    "ai-trade-workbench": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "cwd": "/把这里换成你的路径/AI-Trade-Workbench"
+    }
+  }
+}
+```
+
+> `cwd` 必须指向本仓库根目录（数据与网页版同源 `data/`）。终端自测：`npm run mcp` 启动服务，`npm run mcp:smoke` 跑一遍 12 工具冒烟。
+
+接入后可以对 AI 说：「今天该跟谁？」「新询盘帮我分级，给理由」「跑个周复盘，出下周清单」——配套的三个业务技能骨架见 [`agent-skills/`](agent-skills/)（客户跟进闭环 / 询盘分级 / 周复盘，含完成标准与失败恢复；行业全量技能库随配套训练营提供）。
+
 ## 🛠️ 技术形态
 
 React 18 + Vite + Express + JSON 文件存储（`data/*.json`）——零数据库、`npm run dev` 一键起（API 5189 + 前端 5173 代理）。单管理员鉴权（bcrypt + HMAC 签名 cookie）。设计令牌与独立站模板同源（`src/styles.css` 改 4 个 HSL 变量换肤）。

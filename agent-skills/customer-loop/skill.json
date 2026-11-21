@@ -1,0 +1,13 @@
+{
+  "id": "customer-loop",
+  "name": "客户跟进闭环",
+  "version": "1.0.0",
+  "category": "customers",
+  "description": "判断今天该跟谁、为什么跟、跟什么，草拟触达内容，确认后回写跟进记录并自动排下一轮节奏。",
+  "status": "active",
+  "priority": 80,
+  "triggers": ["今天该跟谁", "跟进客户", "客户盘", "谁到期了", "该跟进了"],
+  "keywords": ["跟进", "客户", "到期", "节奏", "唤醒", "回写"],
+  "modules": ["clients", "tasks", "prompts"],
+  "toolRefs": ["due_followups", "get_client", "today_todos", "list_prompts", "get_prompt", "log_followup", "add_todo"]
+}

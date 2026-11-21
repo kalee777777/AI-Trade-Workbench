@@ -1,0 +1,13 @@
+{
+  "id": "weekly-review",
+  "name": "周复盘",
+  "version": "1.0.0",
+  "category": "review",
+  "description": "读本周经营数据与客户盘风险，产出下周行动清单（跟谁、为什么、做什么）。",
+  "status": "active",
+  "priority": 70,
+  "triggers": ["周复盘", "本周总结", "下周计划", "这周干了什么", "复盘"],
+  "keywords": ["复盘", "周报", "数据", "风险", "计划"],
+  "modules": ["clients", "inquiries", "tasks", "quotes"],
+  "toolRefs": ["weekly_stats", "due_followups", "list_inquiries", "list_clients", "add_todo"]
+}

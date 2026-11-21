@@ -8,10 +8,13 @@
     "dev": "concurrently -n api,web -c blue,green \"node server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "node server/index.js",
+    "mcp": "node mcp/server.mjs",
+    "mcp:smoke": "node scripts/mcp-smoke.mjs",
     "typecheck": "tsc --noEmit",
     "gmail:pull": "node scripts/gmail-pull.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.6",
     "express": "^4.19.2",
@@ -19,7 +22,8 @@
     "mailparser": "^3.14.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0"
+    "react-router-dom": "^6.26.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

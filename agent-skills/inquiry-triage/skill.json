@@ -1,0 +1,13 @@
+{
+  "id": "inquiry-triage",
+  "name": "询盘收件与分级",
+  "version": "1.0.0",
+  "category": "inquiries",
+  "description": "拉取新询盘，结合客户信号给出 A–D 分级建议（必须带理由），确认后落库并提示 48h 回复动作。",
+  "status": "active",
+  "priority": 85,
+  "triggers": ["新询盘", "分级", "这个询盘值不值得跟", "询盘池", "处理询盘"],
+  "keywords": ["询盘", "分级", "A-D", "优先级", "回复"],
+  "modules": ["inquiries", "prompts", "tasks"],
+  "toolRefs": ["list_inquiries", "get_inquiry", "get_prompt", "grade_inquiry", "add_todo"]
+}
