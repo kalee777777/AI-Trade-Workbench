@@ -2,6 +2,8 @@
 
 > English: A lightweight AI-powered workbench for foreign-trade salespeople — clients, inquiries, quotes, orders, tasks and a built-in AI prompt library. Runs locally with zero database setup. (中文文档如下)
 
+![License](https://img.shields.io/badge/license-MIT-blue) ![Data](https://img.shields.io/badge/data-local%20JSON-green) ![Setup](https://img.shields.io/badge/setup-zero--database-brightgreen) ⭐ **Star 本仓库 = 支持持续更新**
+
 面向外贸业务员 / SOHO / 小团队的**轻量 AI 工作台**：客户分层台账、询盘池、报价、订单追踪、任务看板、内置 AI 提示词库——数据全部存在本地 JSON 文件，零数据库、零上云，克隆即用。
 
 配套姊妹项目：**[AI-Trade-OfficialSite-Admin](../AI-Trade-OfficialSite-Admin)**（带 Admin 后台的 SEO 友好外贸独立站模板）——独立站询盘表单收到的客户询单，可一键同步进本工作台的询盘池统一跟进（契约见 `docs/CONTRACT-inquiry-sync.md`）。
@@ -93,6 +95,10 @@ React 18 + Vite + Express + JSON 文件存储（`data/*.json`）——零数据�
 | [架构与二开 EXTEND](docs/EXTEND.md) | 目录地图、跟进节奏引擎等三大机制、加字段/加页面 |
 | [同步契约 CONTRACT](docs/CONTRACT-inquiry-sync.md) | 询盘同步 API v1（与独立站仓库同文） |
 | [三工具指南](prompts/TOOLS-GUIDE.md) · [二开提示词](prompts/extend-prompts.md) | CodeX/WorkBuddy/Trae 用法 + 6 条现成二开提示词 |
+
+## ⭐ 支持这个项目
+
+如果这个工作台帮你把客户跟丢率降了下来，欢迎点右上角 **Star** —— 这是开源持续更新的最大动力。完整行业话术库（1+7 开发信序列全量版等）与「搭建 · 对接 · 二开」全流程实训，随配套训练营提供。
 
 ## 📄 License
 
